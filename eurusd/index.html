@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EUR/USD · Session study</title>
+    <script type="module" crossorigin src="./assets/index-CHsQ4IXM.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DGZWbdwY.css">
+  </head>
+  <body>
+    <main>
+      <header><b>EUR/USD</b><span id="mode">SIMULATED · M5</span></header>
+      <button id="switch">Open cTrader demo monitor</button>
+      <section id="monitor" hidden>
+        <small>FOREGROUND · OBSERVATION ONLY</small>
+        <h2>Demo account required</h2>
+        <p>
+          Select a demo account inside cTrader first. Account information is
+          read locally to check demo status and detect switches. No account data
+          is saved or exported.
+        </p>
+        <button id="probe">Connect to demo</button>
+        <p id="raw">Disconnected</p>
+        <h2>BLOCKED · Feed validation pending</h2>
+        <p>
+          Bid basis, candle closure and costs remain unverified. No eligible
+          plans.
+        </p>
+        <pre id="feed"></pre>
+        <button id="used">I traded today · Lock day</button>
+        <button id="flat">Reviewed all symbols · No fills or positions</button>
+        <p id="review"></p>
+        <label
+          >Today's high-impact EUR/USD releases in Vilnius time
+          <input id="times" placeholder="09:30, 14:15 or leave empty"
+        /></label>
+        <button id="schedule">Verify schedule · Empty means no releases</button>
+        <p id="calendar"></p>
+        <button id="saveDemo">Export observation journal</button>
+      </section>
+      <div id="study">
+        <div id="clock"></div>
+        <section id="status" aria-live="polite"></section>
+        <section>
+          <div class="row">
+            <label for="scenario">Replay</label
+            ><select id="scenario">
+              <option>A · Long</option>
+              <option>A · Short</option>
+              <option>B · Long</option>
+              <option>B · Short</option>
+            </select>
+          </div>
+          <div id="chart"></div>
+          <div id="metrics"></div>
+          <div class="row">
+            <button id="restart">Restart</button
+            ><button id="step">Next 5 min →</button>
+          </div>
+        </section>
+        <div id="cards"></div>
+        <section>
+          <h2>Daily review</h2>
+          <p id="day"></p>
+          <button id="clear">Reviewed all fills · No trade or position</button
+          ><button id="lock">I traded today · Lock both sessions</button>
+        </section>
+        <section>
+          <h2>Economic calendar</h2>
+          <p>16 Dec 2026 · Vilnius · High impact only · ±15 min</p>
+          <form>
+            <div class="row">
+              <input aria-label="Event time" type="time" required /><select
+                aria-label="Currency"
+              >
+                <option>EUR</option>
+                <option>USD</option>
+              </select>
+            </div>
+            <input
+              aria-label="Event title"
+              required
+              placeholder="Event title"
+              maxlength="80"
+            /><button>Add release</button>
+          </form>
+          <p id="events"></p>
+          <button id="verify">Reviewed today · No qualifying news</button>
+        </section>
+        <details>
+          <summary>Transition journal</summary>
+          <pre></pre>
+        </details>
+        <details>
+          <summary>Replay &amp; settings</summary>
+          <label
+            >Review closed bars<input
+              id="cursor"
+              type="range"
+              min="270"
+              value="270"
+          /></label>
+          <label
+            >Next-day sweep threshold in pips<input
+              id="sweep"
+              type="number"
+              step="0.5"
+              min="0"
+              max="10"
+              value="0"
+          /></label>
+          <label
+            >Next-day FVG lifetime in bars<input
+              id="ttl"
+              type="number"
+              min="1"
+              max="72"
+              value="6"
+          /></label>
+          <button id="stage">Stage settings for tomorrow</button>
+          <p id="changes"></p>
+          <button id="export">Export replay journal &amp; settings</button>
+        </details>
+      </div>
+      <footer>
+        Foreground only · Temporary data · v0.2.0<br />Read-only research.
+        Simulated quotes and costs. No orders or performance claims.
+      </footer>
+    </main>
+  </body>
+</html>
