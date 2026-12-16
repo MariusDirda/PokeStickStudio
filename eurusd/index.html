@@ -5,8 +5,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>EUR/USD · Session study</title>
-    <script type="module" crossorigin src="./assets/index-FJqTlxjF.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DIzq7AK_.css">
+    <script type="module" crossorigin src="./assets/index-CBkzIunc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-amYzXcw2.css">
   </head>
   <body>
     <main>
@@ -14,17 +14,23 @@
       <button id="switch">Open cTrader demo monitor</button>
       <section id="monitor" hidden>
         <small>FOREGROUND · OBSERVATION ONLY</small>
-        <small> · v0.2.3</small>
+        <small> · v0.2.4</small>
         <p id="intro">
           Select a demo account first. The monitor reads account status,
           positions, deals and calendar locally. Account identifiers and
           balances stay out of exports. Only the date of a used allowance may be
           saved on this device.
         </p>
+        <label class="resume"
+          ><input id="resume" type="checkbox" checked />Reconnect this demo on
+          return</label
+        >
         <button id="probe">Connect to demo</button>
+        <p id="resumeStatus" role="status"></p>
         <div id="dash" hidden>
           <div id="session"></div>
           <div id="progress"><div></div></div>
+          <div id="demoChart"></div>
           <pre id="feed"></pre>
           <div id="checklists"></div>
           <h2>BLOCKED · No eligible plans</h2>
@@ -146,7 +152,7 @@
         </details>
       </div>
       <footer>
-        Foreground only · Temporary data · v0.2.3<br />Read-only research.
+        Foreground only · Temporary data · v0.2.4<br />Read-only research.
         Simulated quotes and costs. No orders or performance claims.
       </footer>
     </main>
