@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EUR/USD · Market monitor</title>
+    <script type="module" crossorigin src="./assets/index-DW8U_pIQ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C8oEXGGP.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <svg viewBox="0 0 42 42" width="40" height="40" aria-hidden="true">
+          <rect width="42" height="42" rx="13" fill="var(--accent)" />
+          <path
+            d="M12 18v15m9-23v20m9-23v15"
+            stroke="#092b2b"
+            stroke-width="2"
+          />
+          <path d="M12 21v8m9-14v10m9-14v7" stroke="#092b2b" stroke-width="6" />
+        </svg>
+        <div>
+          <h1>EUR/USD</h1>
+          <small>cTrader · Demo account</small>
+        </div>
+        <button id="probe">Connect to demo</button>
+      </header>
+      <p id="raw" role="status"></p>
+      <p id="resumeStatus" role="status"></p>
+      <section id="intro">
+        <small>FOREGROUND MONITOR</small>
+        <h2>Follow EUR/USD in cTrader</h2>
+        <p>
+          Select a demo account inside cTrader, then tap <b>Connect to demo</b>.
+          Prices appear when your broker sends data.
+        </p>
+        <div class="feature">
+          <strong>5m · 15m · 1h</strong>Watch the current bid candle and inspect
+          closed bars.
+        </div>
+        <div class="feature">
+          <strong>Two setups, one daily review</strong>Track sweep reversals and
+          breakouts on 5-minute closes.
+        </div>
+        <p class="fine">
+          Manual demo orders enabled after confirmation. Account status, positions, deals and calendar are checked
+          locally. Only a used-day date may be saved. Use a demo-only cTrader ID. Never switch accounts during a request.
+        </p>
+      </section>
+      <div id="dash" hidden>
+        <div class="prices">
+          <div><small>Bid</small><strong id="bid">—</strong></div>
+          <div><small>Spread · pips</small><strong id="spread">—</strong></div>
+          <div><small>Ask</small><strong id="ask">—</strong></div>
+        </div>
+        <div class="ticker">
+          <span id="stream"></span><time id="clock"></time>
+        </div>
+        <nav aria-label="Monitor views">
+          <button data-tab="market" aria-pressed="true">Chart</button
+          ><button data-tab="setups" aria-pressed="false">Setups</button
+          ><button data-tab="daily" aria-pressed="false">Review</button>
+        </nav>
+        <section id="market">
+          <details id="watch">
+            <summary><span class="watchHead">5m checks · observation only <span id="checked"></span></span>
+              <span id="signals" aria-live="polite"></span>
+            </summary>
+            <p id="limits"></p>
+            <div id="inlineChecks"></div>
+          </details>
+          <div id="demoChart"></div>
+          <div class="box" id="ticket"></div>
+          <div class="box">
+            <strong id="session"></strong>
+            <div id="progress"><div></div></div>
+            <p id="bias"></p>
+          </div>
+          <details>
+            <summary>How to read this chart</summary>
+            <p>
+              The dotted line tracks the last observed bid. The highlighted
+              rightmost candle is provisional. It uses received bids and any
+              completed 5m bars in the interval. Its open and extremes may
+              differ from cTrader, especially after connecting or resuming.
+            </p>
+            <p>
+              When the broker omits quote times, the phone clock groups updates.
+              Receipt age cannot prove quote freshness. The countdown marks a
+              time boundary. Only returned history confirms the next closed bar.
+            </p>
+            <p>
+              Tap a candle for Vilnius times and prices. Diamonds mark confirmed
+              swings. EMA lines use closed bars of the selected period. The
+              session range and strategy overlays appear on 5m only.
+            </p>
+          </details>
+        </section>
+        <section id="setups" hidden>
+          <h2>5-minute setups</h2>
+          <p>Only completed candles advance these checks.</p>
+          <div id="checklists"></div>
+          <details>
+            <summary>Terms and indicators</summary>
+            <p>
+              EMA measures average price. ATR measures typical movement. MSS
+              means a shift in market structure. BOS means a break of structure.
+              FVG is a gap between candle wicks.
+            </p>
+            <pre id="feed"></pre>
+          </details>
+        </section>
+        <section id="daily" hidden>
+          <h2>Daily allowance</h2>
+          <strong id="review"></strong>
+          <p id="accountChecks"></p>
+          <button id="used">I traded today · Lock day</button>
+          <button id="flat">
+            I checked all symbols · No fills or positions
+          </button>
+          <p>
+            Any opening fill uses the day. A positive lock is shared across demo
+            accounts on this device when storage works.
+          </p>
+          <h2>News · Vilnius time</h2>
+          <p id="calendar"></p>
+          <p id="calendarSource"></p>
+          <details>
+            <summary>Choose releases to block</summary>
+            <div id="releases"></div>
+          </details>
+          <label
+            >Other high-impact EUR/USD times<input
+              id="times"
+              placeholder="HH:MM, HH:MM"
+          /></label>
+          <p>
+            Check the broker calendar. Empty selections and times confirm no
+            high-impact releases. Each release blocks 15 minutes either side.
+          </p>
+          <button id="schedule">Confirm schedule</button>
+          <button id="saveDemo">Export observation journal</button>
+        </section>
+        <details class="block">
+          <summary>Setup checks only · Automatic plans blocked</summary>
+          <p id="reasons"></p>
+        </details>
+        <details>
+          <summary>Connection details</summary>
+          <p id="connection"></p>
+        </details>
+      </div>
+      <label class="resume"
+        ><input id="resume" type="checkbox" checked />Reconnect this demo on
+        return</label
+      >
+      <footer>Foreground only · No background alerts · v0.2.8</footer>
+    </main>
+  </body>
+</html>
