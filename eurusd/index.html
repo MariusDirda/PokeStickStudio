@@ -5,8 +5,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>EUR/USD · Market monitor</title>
-    <script type="module" crossorigin src="./assets/index-BUhJNOwO.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CVQLiWfn.css">
+    <script type="module" crossorigin src="./assets/index-CdJIc__A.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-PpXbTfaL.css">
   </head>
   <body>
     <main>
@@ -63,6 +63,13 @@
           ><button data-tab="daily" aria-pressed="false">Review</button>
         </nav>
         <section id="market">
+          <details id="watch">
+            <summary><span class="watchHead">5m checks · observation only <span id="checked"></span></span>
+              <span id="signals" aria-live="polite"></span>
+            </summary>
+            <p id="limits"></p>
+            <div id="inlineChecks"></div>
+          </details>
           <div id="demoChart"></div>
           <div class="box">
             <strong id="session"></strong>
@@ -147,7 +154,7 @@
         ><input id="resume" type="checkbox" checked />Reconnect this demo on
         return</label
       >
-      <footer>Foreground only · No background alerts · v0.2.6</footer>
+      <footer>Foreground only · No background alerts · v0.2.7</footer>
     </main>
   </body>
 </html>
