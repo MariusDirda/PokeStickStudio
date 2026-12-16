@@ -4,159 +4,150 @@
     <meta name="robots" content="noindex,nofollow,noarchive" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>EUR/USD · Session study</title>
-    <script type="module" crossorigin src="./assets/index-C0Rj4Xst.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BcuMsPLu.css">
+    <title>EUR/USD · Market monitor</title>
+    <script type="module" crossorigin src="./assets/index-BUhJNOwO.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CVQLiWfn.css">
   </head>
   <body>
     <main>
-      <header><b>EUR/USD</b><span id="mode">SIMULATED · M5</span></header>
-      <button id="switch">Open cTrader demo monitor</button>
-      <section id="monitor" hidden>
-        <small>FOREGROUND · OBSERVATION ONLY</small>
-        <small> · v0.2.5</small>
-        <p id="intro">
-          Select a demo account first. The monitor reads account status,
-          positions, deals and calendar locally. Account identifiers and
-          balances stay out of exports. Only the date of a used allowance may be
-          saved on this device.
-        </p>
-        <label class="resume"
-          ><input id="resume" type="checkbox" checked />Reconnect this demo on
-          return</label
-        >
-        <button id="probe">Connect to demo</button>
-        <p id="resumeStatus" role="status"></p>
-        <div id="dash" hidden>
-          <div id="session"></div>
-          <div id="progress"><div></div></div>
-          <p id="stream"></p>
-          <div id="demoChart"></div>
-          <small>M5 · Strategy data</small>
-          <pre id="feed"></pre>
-          <div id="checklists"></div>
-          <h2>BLOCKED · No eligible plans</h2>
-          <p id="reasons"></p>
-          <details>
-            <summary>Connection details</summary>
-            <p id="connection"></p>
-          </details>
+      <header>
+        <svg viewBox="0 0 42 42" width="40" height="40" aria-hidden="true">
+          <rect width="42" height="42" rx="13" fill="var(--accent)" />
+          <path
+            d="M12 18v15m9-23v20m9-23v15"
+            stroke="#092b2b"
+            stroke-width="2"
+          />
+          <path d="M12 21v8m9-14v10m9-14v7" stroke="#092b2b" stroke-width="6" />
+        </svg>
+        <div>
+          <h1>EUR/USD</h1>
+          <small>cTrader · Demo account</small>
         </div>
-        <p id="raw">Disconnected</p>
-        <h3>Daily review</h3>
-        <p id="accountChecks"></p>
-        <button id="used">I traded today · Lock day</button>
-        <button id="flat">Reviewed all symbols · No fills or positions</button>
-        <p id="review"></p>
+        <button id="probe">Connect to demo</button>
+      </header>
+      <p id="raw" role="status"></p>
+      <p id="resumeStatus" role="status"></p>
+      <section id="intro">
+        <small>FOREGROUND MONITOR</small>
+        <h2>Follow EUR/USD in cTrader</h2>
         <p>
-          One opening on any symbol uses the day. Review again after a restart.
+          Select a demo account inside cTrader, then tap <b>Connect to demo</b>.
+          Prices appear when your broker sends data.
         </p>
-        <h3>Calendar review</h3>
-        <p id="calendarSource"></p>
-        <details>
-          <summary>Choose releases to block</summary>
-          <div id="releases"></div>
-        </details>
-        <label
-          >Today's high-impact EUR/USD releases in Vilnius time
-          <input id="times" placeholder="09:30, 14:15 or leave empty"
-        /></label>
-        <button id="schedule">Verify selected and typed times</button>
-        <p>
-          Verify against the calendar. No selections and an empty field confirm
-          no high-impact releases.
+        <div class="feature">
+          <strong>5m · 15m · 1h</strong>Watch the current bid candle and inspect
+          closed bars.
+        </div>
+        <div class="feature">
+          <strong>Two setups, one daily review</strong>Track sweep reversals and
+          breakouts on 5-minute closes.
+        </div>
+        <p class="fine">
+          Read only. Account status, positions, deals and calendar are checked
+          locally. Only a used-day date may be saved. No trading controls.
         </p>
-        <p id="calendar"></p>
-        <button id="saveDemo">Export observation journal</button>
       </section>
-      <div id="study">
-        <div id="clock"></div>
-        <section id="status" aria-live="polite"></section>
-        <section>
-          <div class="row">
-            <label for="scenario">Replay</label
-            ><select id="scenario">
-              <option>A · Long</option>
-              <option>A · Short</option>
-              <option>B · Long</option>
-              <option>B · Short</option>
-            </select>
+      <div id="dash" hidden>
+        <div class="prices">
+          <div><small>Bid</small><strong id="bid">—</strong></div>
+          <div><small>Spread · pips</small><strong id="spread">—</strong></div>
+          <div><small>Ask</small><strong id="ask">—</strong></div>
+        </div>
+        <div class="ticker">
+          <span id="stream"></span><time id="clock"></time>
+        </div>
+        <nav aria-label="Monitor views">
+          <button data-tab="market" aria-pressed="true">Chart</button
+          ><button data-tab="setups" aria-pressed="false">Setups</button
+          ><button data-tab="daily" aria-pressed="false">Review</button>
+        </nav>
+        <section id="market">
+          <div id="demoChart"></div>
+          <div class="box">
+            <strong id="session"></strong>
+            <div id="progress"><div></div></div>
+            <p id="bias"></p>
           </div>
-          <div id="chart"></div>
-          <div id="metrics"></div>
-          <div class="row">
-            <button id="restart">Restart</button
-            ><button id="step">Next 5 min →</button>
-          </div>
+          <details>
+            <summary>How to read this chart</summary>
+            <p>
+              The dotted line tracks the last observed bid. The highlighted
+              rightmost candle is provisional. It uses received bids and any
+              completed 5m bars in the interval. Its open and extremes may
+              differ from cTrader, especially after connecting or resuming.
+            </p>
+            <p>
+              When the broker omits quote times, the phone clock groups updates.
+              Receipt age cannot prove quote freshness. The countdown marks a
+              time boundary. Only returned history confirms the next closed bar.
+            </p>
+            <p>
+              Tap a candle for Vilnius times and prices. Diamonds mark confirmed
+              swings. EMA lines use closed bars of the selected period. The
+              session range and strategy overlays appear on 5m only.
+            </p>
+          </details>
         </section>
-        <div id="cards"></div>
-        <section>
-          <h2>Daily review</h2>
-          <p id="day"></p>
-          <button id="clear">Reviewed all fills · No trade or position</button
-          ><button id="lock">I traded today · Lock both sessions</button>
+        <section id="setups" hidden>
+          <h2>5-minute setups</h2>
+          <p>Only completed candles advance these checks.</p>
+          <div id="checklists"></div>
+          <details>
+            <summary>Terms and indicators</summary>
+            <p>
+              EMA measures average price. ATR measures typical movement. MSS
+              means a shift in market structure. BOS means a break of structure.
+              FVG is a gap between candle wicks.
+            </p>
+            <pre id="feed"></pre>
+          </details>
         </section>
-        <section>
-          <h2>Economic calendar</h2>
-          <p>16 Dec 2026 · Vilnius · High impact only · ±15 min</p>
-          <form>
-            <div class="row">
-              <input aria-label="Event time" type="time" required /><select
-                aria-label="Currency"
-              >
-                <option>EUR</option>
-                <option>USD</option>
-              </select>
-            </div>
-            <input
-              aria-label="Event title"
-              required
-              placeholder="Event title"
-              maxlength="80"
-            /><button>Add release</button>
-          </form>
-          <p id="events"></p>
-          <button id="verify">Reviewed today · No qualifying news</button>
+        <section id="daily" hidden>
+          <h2>Daily allowance</h2>
+          <strong id="review"></strong>
+          <p id="accountChecks"></p>
+          <button id="used">I traded today · Lock day</button>
+          <button id="flat">
+            I checked all symbols · No fills or positions
+          </button>
+          <p>
+            Any opening fill uses the day. A positive lock is shared across demo
+            accounts on this device when storage works.
+          </p>
+          <h2>News · Vilnius time</h2>
+          <p id="calendar"></p>
+          <p id="calendarSource"></p>
+          <details>
+            <summary>Choose releases to block</summary>
+            <div id="releases"></div>
+          </details>
+          <label
+            >Other high-impact EUR/USD times<input
+              id="times"
+              placeholder="HH:MM, HH:MM"
+          /></label>
+          <p>
+            Check the broker calendar. Empty selections and times confirm no
+            high-impact releases. Each release blocks 15 minutes either side.
+          </p>
+          <button id="schedule">Confirm schedule</button>
+          <button id="saveDemo">Export observation journal</button>
         </section>
-        <details>
-          <summary>Transition journal</summary>
-          <pre></pre>
+        <details class="block">
+          <summary>Observation only · Plans blocked</summary>
+          <p id="reasons"></p>
         </details>
         <details>
-          <summary>Replay &amp; settings</summary>
-          <label
-            >Review closed bars<input
-              id="cursor"
-              type="range"
-              min="270"
-              value="270"
-          /></label>
-          <label
-            >Next-day sweep threshold in pips<input
-              id="sweep"
-              type="number"
-              step="0.5"
-              min="0"
-              max="10"
-              value="0"
-          /></label>
-          <label
-            >Next-day FVG lifetime in bars<input
-              id="ttl"
-              type="number"
-              min="1"
-              max="72"
-              value="6"
-          /></label>
-          <button id="stage">Stage settings for tomorrow</button>
-          <p id="changes"></p>
-          <button id="export">Export replay journal &amp; settings</button>
+          <summary>Connection details</summary>
+          <p id="connection"></p>
         </details>
       </div>
-      <footer>
-        Foreground only · Temporary data · v0.2.5<br />Read-only research.
-        Simulated quotes and costs. No orders or performance claims.
-      </footer>
+      <label class="resume"
+        ><input id="resume" type="checkbox" checked />Reconnect this demo on
+        return</label
+      >
+      <footer>Foreground only · No background alerts · v0.2.6</footer>
     </main>
   </body>
 </html>
