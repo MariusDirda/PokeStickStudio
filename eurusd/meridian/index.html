@@ -10,8 +10,8 @@
     />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Meridian | EUR/USD</title>
-    <script type="module" crossorigin src="./assets/index-BeGLv7Pu.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Cotux0ZR.css">
+    <script type="module" crossorigin src="./assets/index-f5RpNdn-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-COnjdtCo.css">
   </head>
   <body>
     <main>
@@ -215,12 +215,16 @@
                 >SETUPS　/　5 MIN <span id="checked"></span
               ></span>
               <span id="signals" aria-live="polite"></span>
+              <span id="context"></span>
             </summary>
-            <p id="limits"></p>
             <div id="inlineChecks"></div>
+            <details>
+              <summary>Entry restrictions</summary>
+              <p id="limits"></p>
+            </details>
           </details>
-          <aside id="warmup" hidden>
-            <strong id="warmTitle"></strong>
+          <details id="warmup" hidden>
+            <summary id="warmTitle"></summary>
             <p id="warmDetail"></p>
             <details id="closure">
               <summary>Review broker closure</summary>
@@ -231,7 +235,7 @@
               </p>
               <button id="verifyClosure"></button>
             </details>
-          </aside>
+          </details>
           <div id="priceChart"></div>
 
           <div class="box">
@@ -264,7 +268,10 @@
         </section>
         <section id="setups" hidden>
           <h2>5-minute setups</h2>
-          <p>Only completed candles advance these checks.</p>
+          <p>
+            <span id="setupMode"></span>. Only completed candles advance these
+            checks.
+          </p>
           <div id="checklists"></div>
           <details>
             <summary>Terms and indicators</summary>
@@ -320,7 +327,7 @@
         ><input id="resume" type="checkbox" />Reconnect this account on
         return</label
       >
-      <footer>Foreground only · Meridian · v0.3.1</footer>
+      <footer>Foreground only · Meridian · v0.3.2</footer>
     </main>
   </body>
 </html>
